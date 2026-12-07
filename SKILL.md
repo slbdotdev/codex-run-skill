@@ -186,16 +186,16 @@ The effort column is a cost-aware starting point, not a provider requirement:
 
 | Common name | Exact model string | Reference cost, input/output per MTok | Codex default effort | Recommended starting effort |
 | --- | --- | ---: | --- | --- |
-| Astra | `gpt-6-astra` | $10 / $50 | `low` | `medium` |
-| Sol | `gpt-6.1-sol` | $2 / $10 | `low` | `high` |
+| Astra | `gpt-6.2-astra` | $8 / $40 | `low` | `medium` |
+| Sol | `gpt-6.2-sol` | $2 / $10 | `low` | `high` |
 | Luna | `gpt-6-luna` | $0.10 / $0.50 | `medium` | `xhigh` |
 | Terra | `gpt-6.1-terra` | $1 / $5 | `low` | `high` |
 
 These four are the current generation of each name in Codex's model list
-(checked against codex-cli 0.167.2). With no model configured, Codex runs
-`gpt-6.1-sol`. Older slugs still resolve but are superseded, so do not choose
-them for new work: `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra`,
-`gpt-5.6-luna`, and the legacy `gpt-5.5`.
+(checked against codex-cli 0.174.0). With no model configured, Codex runs
+`gpt-6.2-sol`. Older slugs still resolve but are superseded, so do not choose
+them for new work: `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-5.6-sol`,
+`gpt-5.6-terra`, `gpt-5.6-luna`, and the legacy `gpt-5.5`.
 
 The effort ladder is `low`, `medium`, `high`, `xhigh`, `max`, and `ultra`.
 `max` is the deepest single-agent setting; `ultra` adds automatic task
@@ -214,19 +214,17 @@ configuration or a per-run override such as `-c model_reasoning_effort=xhigh`.
 - Astra is the flagship for the hardest end-to-end work; start at `medium`
   and raise it for a measured need. Its Codex default is `low`, so set the
   effort explicitly on every run.
-- Sol is the mid-cost choice for professional work where the result matters.
-  `gpt-6.1-sol` is the GPT-6.1 generation of Sol, at `gpt-6-sol`'s price,
-  which the provider describes as near-Astra performance for complex work at
-  a lower cost. Codex's model list gives it a default effort of `low` (the
-  API page says `medium`), so set the effort explicitly on every run.
+- Sol is the mid-cost choice for professional work where the result matters,
+  and Codex's go-to model for coding and everyday work. Its Codex default is
+  `low`, so set the effort explicitly on every run.
 - Luna is the cost-sensitive, high-volume choice; its low token price makes
   higher effort economical for reading, review, and retries.
 - Terra is a newer, GPT-6.1 generation model that the provider describes as
   a fast, efficient model for visual reasoning, precise computer use, and
   clear, natural writing. Start reviews at `high`. Its own default effort is
-  `low`, so set the effort explicitly on every run. Codex gives it a larger
-  default context window than the others (500k against 272k tokens), which
-  suits read-heavy work over a large repository.
+  `low`, so set the effort explicitly on every run. Codex gives it and Sol a
+  larger default context window than Astra and Luna (500k against 272k
+  tokens), which suits read-heavy work over a large repository.
 
 - Use a cheaper model for read-heavy work such as searching,
   research, audits, reviews, and repository-wide wording changes when its
